@@ -1,0 +1,39 @@
+create database sales_dashboard;
+
+use sales_dashboard;
+
+select * from sales limit 10;
+
+select round(sum(sales),2) as total_sales from sales;
+
+select round(sum(profit),2) as total_profit from sales;
+
+select count(distinct `order id`) as total_order from sales;
+
+select count(distinct `customer id`) as total_customer from sales;
+
+select region, round(sum(sales),2) as total_sales from sales group by region order by total_sales desc;
+
+select region, round(sum(profit),2) as total_profit from sales group by region order by total_profit desc;
+
+select category, round(sum(sales),2) as total_sales from sales group by category order by total_sales desc;
+
+select category, round(sum(profit),2) as total_profit from sales group by category order by total_profit desc;
+
+describe sales;
+
+select `order date` from sales limit 10;
+
+select month(str_to_date(`order date`,'%d-%m-%Y')) as month_no, round(sum(sales),2) as total_sales from sales group by month(str_to_date(`order date`,'%d-%m-%Y')) order by total_sales;
+
+select month(str_to_date(`Order Date`,'%d-%m-%Y')) as Month_No, round(sum(`Profit`),2) as Total_Profit from sales group by month(str_to_date(`Order Date`,'%d-%m-%Y')) order by Month_No;
+
+select `Segment`, round(sum(`Sales`),2) as Total_Sales from sales group by `Segment` order by Total_Sales desc;
+
+select `Segment`,round sum(`Profit`),2) as Total_Profit from sales group by `Segment` order by Total_Profit desc;
+
+select `Product Name`, round(sum(`Profit`),2) as Total_Profit from sales group by `Product Name` order by Total_Profit desc limit 10;
+
+select `Ship Mode`, round(sum(`Sales`),2) as Total_Sales from sales group by `Ship Mode` order by Total_Sales desc;
+
+select `Sub-Category`, round(sum(`Profit`),2) as Total_Profit from sales group by `Sub-Category` order by Total_Profit desc;
